@@ -1,6 +1,8 @@
 {
   lib,
   rustPlatform,
+  pkg-config,
+  aws-lc,
   cacert,
   pname ? "hanko",
 }:
@@ -27,6 +29,10 @@ rustPlatform.buildRustPackage {
   };
 
   cargoLock.lockFile = ../Cargo.lock;
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ aws-lc ];
+
   cargoBuildFlags = [
     "-p"
     pname
